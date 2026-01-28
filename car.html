@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Car Racing Kits</title>
+<style>
+body{margin:0;font-family:Arial;background:#111;color:white;}
+.navbar{
+background:black;padding:15px 40px;
+display:flex;justify-content:space-between;align-items:center;
+}
+.logo{color:#ffcc00;font-size:24px;font-weight:bold;}
+.nav-links a{
+color:white;text-decoration:none;margin-left:20px;font-weight:bold;
+}
+.searchbar{text-align:center;margin:20px;}
+.searchbar input{width:60%;padding:12px;border-radius:6px;border:none;}
+
+.products{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:30px;width:85%;margin:40px auto;
+}
+.product{
+background:black;border:2px solid gold;
+padding:20px;text-align:center;border-radius:10px;
+}
+.product img{width:100%;border-radius:8px;}
+
+button{margin:5px;padding:8px 14px;border:none;font-weight:bold;cursor:pointer;}
+.cart{background:#ffcc00;}
+.buy{background:#00ffcc;}
+.wish{background:hotpink;color:white;}
+
+@media(max-width:768px){
+.products{grid-template-columns:1fr;}
+.searchbar input{width:85%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">Dinesh Racing Kits</div>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="wishlist.html">Wishlist ❤️</a>
+<a href="cart.html">Cart 🛒</a>
+</div>
+</div>
+
+<div class="searchbar">
+<input placeholder="Search car racing kits...">
+</div>
+
+<div class="products">
+
+<!-- 1 -->
+<div class="product">
+<img src="Astron Matrin Racing Suits.jpeg">
+<h3>Racing Suit</h3>
+<p>₹45,000</p>
+<button class="cart" onclick="addToCart('Racing Suit',45000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Racing Suit',45000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Racing Suit',45000)">❤️ Wishlist</button>
+</div>
+
+<!-- 2 -->
+<div class="product">
+<img src="Bell GP.3 Racing Helmet.jpeg">
+<h3>Racing Helmet</h3>
+<p>₹25,000</p>
+<button class="cart" onclick="addToCart('Racing Helmet',25000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Racing Helmet',25000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Racing Helmet',25000)">❤️ Wishlist</button>
+</div>
+
+<!-- 3 -->
+<div class="product">
+<img src="Sparco Racing Gloves.jpeg">
+<h3>Racing Gloves</h3>
+<p>₹8,000</p>
+<button class="cart" onclick="addToCart('Racing Gloves',8000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Racing Gloves',8000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Racing Gloves',8000)">❤️ Wishlist</button>
+</div>
+
+<!-- 4 -->
+<div class="product">
+<img src="aston martin shoe.jpeg">
+<h3>Racing Shoes</h3>
+<p>₹12,000</p>
+<button class="cart" onclick="addToCart('Racing Shoes',12000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Racing Shoes',12000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Racing Shoes',12000)">❤️ Wishlist</button>
+</div>
+
+<!-- 5 -->
+<div class="product">
+<img src="OMP Racing Seats.png">
+<h3>Racing Seat</h3>
+<p>₹35,000</p>
+<button class="cart" onclick="addToCart('Racing Seat',35000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Racing Seat',35000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Racing Seat',35000)">❤️ Wishlist</button>
+</div>
+
+<!-- 6 -->
+<div class="product">
+<img src="car steering wheel.png">
+<h3>Steering Wheel</h3>
+<p>₹18,000</p>
+<button class="cart" onclick="addToCart('Steering Wheel',18000)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Steering Wheel',18000)">Buy Now</button>
+<button class="wish" onclick="addToWishlist('Steering Wheel',18000)">❤️ Wishlist</button>
+</div>
+
+</div>
+
+<script>
+function addToCart(p,pr){
+let c=JSON.parse(localStorage.getItem("cart"))||[];
+c.push({product:p,price:pr});
+localStorage.setItem("cart",JSON.stringify(c));
+alert("Added to cart 🛒");
+}
+function buyNow(p,pr){
+localStorage.setItem("product",p);
+localStorage.setItem("price",pr);
+window.location.href="checkout.html";
+}
+function addToWishlist(p,pr){
+let w=JSON.parse(localStorage.getItem("wishlist"))||[];
+w.push({product:p,price:pr});
+localStorage.setItem("wishlist",JSON.stringify(w));
+alert("Added to wishlist ❤️");
+}
+</script>
+
+</body>
+</html>
